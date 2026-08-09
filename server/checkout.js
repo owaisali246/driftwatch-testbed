@@ -6,7 +6,7 @@ const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 async function completeCheckout(cart, customerId) {
   const total = cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  const charge = await stripe.charges.create({
+  const charge = await stripe.paymentIntents.create({
     amount: total,
     currency: cart.currency || "usd",
     customer: customerId,
